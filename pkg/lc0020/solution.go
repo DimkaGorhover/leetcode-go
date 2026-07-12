@@ -2,7 +2,6 @@ package lc0021
 
 // https://leetcode.com/problems/valid-parentheses/
 func isValid(s string) bool {
-
 	if len(s)%2 != 0 {
 		return false
 	}

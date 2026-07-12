@@ -1,12 +1,12 @@
 package lc0284
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestConstructor(t *testing.T) {
-
 	t.Parallel()
 	t.Run(`test_001`, func(t *testing.T) {
 		i := Constructor(NewIterator([]int{1, 2, 3, 4, 5}))
@@ -28,5 +28,4 @@ func TestConstructor(t *testing.T) {
 		assert.Equal(t, 5, i.next())
 		assert.False(t, i.hasNext())
 	})
-
 }

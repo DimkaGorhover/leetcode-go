@@ -1,14 +1,14 @@
 package lc0900
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestRLEIterator_Next(t *testing.T) {
 	t.Parallel()
 	t.Run(`test_001`, func(t *testing.T) {
-
 		itr := Constructor([]int{3, 8, 0, 9, 2, 5})
 
 		assert.Equal(t, 8, itr.Next(2))

@@ -2,10 +2,11 @@ package lc0128
 
 import (
 	_ "embed"
-	"github.com/stretchr/testify/assert"
 	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 //go:embed test_004.txt

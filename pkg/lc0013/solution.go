@@ -1,7 +1,6 @@
 package lc0013
 
 func romanToInt(s string) int {
-
 	length := len(s)
 	if length == 0 {
 		return 0

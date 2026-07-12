@@ -1,9 +1,10 @@
 package lc0098
 
 import (
+	"testing"
+
 	. "github.com/DimkaGorhover/leetcode-go/pkg/common"
 	"github.com/stretchr/testify/assert"
-	"testing"
 )
 
 func Test_isValidBST(t *testing.T) {

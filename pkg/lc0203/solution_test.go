@@ -1,9 +1,10 @@
 package lc0203
 
 import (
-	. "github.com/DimkaGorhover/leetcode-go/pkg/common"
 	"reflect"
 	"testing"
+
+	. "github.com/DimkaGorhover/leetcode-go/pkg/common"
 )
 
 func Test_removeElements(t *testing.T) {

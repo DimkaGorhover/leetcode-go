@@ -1,9 +1,10 @@
 package lc0008
 
 import (
-	"github.com/stretchr/testify/assert"
 	"math"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func Test_myAtoi(t *testing.T) {

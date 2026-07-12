@@ -1,9 +1,10 @@
 package lc0199
 
 import (
-	. "github.com/DimkaGorhover/leetcode-go/pkg/common"
 	"reflect"
 	"testing"
+
+	. "github.com/DimkaGorhover/leetcode-go/pkg/common"
 )
 
 func Test_rightSideView(t *testing.T) {

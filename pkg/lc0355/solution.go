@@ -234,9 +234,11 @@ func (t *TweetsHeap) Push(x *Tweet) {
 		heap.Push(t.t, x)
 	}
 }
+
 func (t *TweetsHeap) Pop() *Tweet {
 	return heap.Pop(t.t).(*Tweet)
 }
+
 func (t *TweetsHeap) IsEmpty() bool {
 	return t.t.Len() == 0
 }

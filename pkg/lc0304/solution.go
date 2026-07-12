@@ -8,7 +8,6 @@ import (
 type NumMatrix [][]int
 
 func Constructor(matrix [][]int) NumMatrix {
-
 	rows := len(matrix)
 	cols := len(matrix[0])
 

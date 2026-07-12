@@ -2,8 +2,9 @@ package lc0304
 
 import (
 	"fmt"
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestConstructor(t *testing.T) {
@@ -23,5 +24,4 @@ func TestConstructor(t *testing.T) {
 		assert.Equal(t, 11, m.SumRegion(1, 1, 2, 2))
 		assert.Equal(t, 12, m.SumRegion(1, 2, 2, 4))
 	})
-
 }

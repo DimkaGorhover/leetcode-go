@@ -1,8 +1,9 @@
 package lc0345
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func Test_reverseVowels(t *testing.T) {

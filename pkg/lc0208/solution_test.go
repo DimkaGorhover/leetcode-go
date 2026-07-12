@@ -1,8 +1,9 @@
 package lc0208
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestTrie_Insert(t *testing.T) {

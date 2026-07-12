@@ -1,15 +1,15 @@
 package lc0146
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestConstructor(t *testing.T) {
 	t.Parallel()
 
 	t.Run(`test_001`, func(t *testing.T) {
-
 		cache := Constructor(2)
 
 		cache.Put(2, 1)
@@ -24,7 +24,6 @@ func TestConstructor(t *testing.T) {
 	})
 
 	t.Run(`test_002`, func(t *testing.T) {
-
 		cache := Constructor(2)
 
 		cache.Put(1, 1)

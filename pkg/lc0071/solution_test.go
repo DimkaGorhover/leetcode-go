@@ -2,8 +2,9 @@ package lc0071
 
 import (
 	"fmt"
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func Test_simplifyPath(t *testing.T) {
@@ -50,7 +51,5 @@ func Test_splitter_next(t *testing.T) {
 			text, found := s.next()
 			fmt.Printf("text = [%s]; found = %v\n", text, found)
 		}
-
 	})
-
 }

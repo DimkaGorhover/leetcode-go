@@ -1,8 +1,9 @@
 package lc0037
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func cloneBoard(b [][]byte) [][]byte {

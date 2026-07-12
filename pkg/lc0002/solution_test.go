@@ -1,8 +1,9 @@
 package lc0001
 
 import (
-	. "github.com/DimkaGorhover/leetcode-go/pkg/common"
 	"testing"
+
+	. "github.com/DimkaGorhover/leetcode-go/pkg/common"
 )
 
 func Test_addTwoNumbers(t *testing.T) {

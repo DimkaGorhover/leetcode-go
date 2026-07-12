@@ -1,8 +1,9 @@
 package lc0022
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func Test_generateParenthesis(t *testing.T) {

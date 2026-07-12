@@ -1,8 +1,9 @@
 package lc0098
 
 import (
-	. "github.com/DimkaGorhover/leetcode-go/pkg/common"
 	"math"
+
+	. "github.com/DimkaGorhover/leetcode-go/pkg/common"
 )
 
 func isValidBST(root *TreeNode) bool {

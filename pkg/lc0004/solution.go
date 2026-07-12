@@ -3,7 +3,6 @@ package lc0004
 import "math"
 
 func findMedianSortedArrays(nums1 []int, nums2 []int) float64 {
-
 	getPos := func(arr []int, pos int) int {
 		if pos < len(arr) {
 			return arr[pos]

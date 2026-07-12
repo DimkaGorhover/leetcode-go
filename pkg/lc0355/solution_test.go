@@ -1,8 +1,9 @@
 package lc0355
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 type twitterAssertions struct {

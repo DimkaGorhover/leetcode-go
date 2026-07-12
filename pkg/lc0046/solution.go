@@ -42,7 +42,6 @@ func newTraverser(nums []int) *traverser {
 }
 
 func (t *traverser) traverse(level int) {
-
 	if level == len(t.buffer) {
 		t.res[t.cursor] = t.buffer.copy()
 		t.cursor++

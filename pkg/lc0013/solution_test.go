@@ -1,8 +1,9 @@
 package lc0013
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func Test_romanToInt(t *testing.T) {

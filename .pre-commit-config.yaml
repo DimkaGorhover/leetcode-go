@@ -1,0 +1,83 @@
+default_stages:
+  - pre-commit
+
+repos:
+  - repo: builtin
+    hooks:
+      - id: trailing-whitespace
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: mixed-line-ending
+        args:
+          - --fix=lf # Enforce Linux/macOS style (LF)
+      - id: end-of-file-fixer
+      - id: check-json
+      - id: check-symlinks
+      - id: detect-private-key
+      - id: check-merge-conflict
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: forbid-submodules
+      - id: pretty-format-json
+        args:
+          - --autofix
+          - --no-ensure-ascii
+          - --no-sort-keys
+      - id: check-yaml
+        args:
+          - --unsafe
+      - id: detect-aws-credentials
+        args:
+          - --allow-missing-credentials
+      - id: check-executables-have-shebangs
+
+  - repo: local
+    hooks:
+      - id: mdformat
+        name: Format Markdown
+        language: system
+        entry: >-
+          uvx
+          --with "mdformat-gfm"
+          --with "mdformat-frontmatter"
+          --with "mdformat-shfmt"
+          --with "mdformat-config==0.1.3"
+          --with "mdformat-ruff"
+          --with "mdformat-toc"
+          mdformat
+        types:
+          - markdown
+
+      - id: toml-format
+        name: Format Toml files
+        language: system
+        entry: uvx tombi format
+        types:
+          - toml
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+        name: gitleaks
+        args:
+          - --verbose
+          - --redact
+          - --no-banner
+          - --max-target-megabytes=10
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args:
+          - --no-warnings
+
+  - repo: https://github.com/golangci/golangci-lint
+    rev: v2.12.2
+    hooks:
+      - id: golangci-lint-config-verify
+      - id: golangci-lint-fmt
+      - id: golangci-lint

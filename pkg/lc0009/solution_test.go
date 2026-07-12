@@ -1,8 +1,9 @@
 package lc0009
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func Test_isPalindrome(t *testing.T) {

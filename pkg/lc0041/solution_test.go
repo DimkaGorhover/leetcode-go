@@ -1,8 +1,9 @@
 package lc0041
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func Test_firstMissingPositive(t *testing.T) {

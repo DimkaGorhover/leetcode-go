@@ -1,7 +1,6 @@
 package lc0347
 
 func topKFrequent(nums []int, k int) []int {
-
 	if nums == nil || len(nums) == 0 {
 		return nums
 	}
@@ -13,7 +12,6 @@ func topKFrequent(nums []int, k int) []int {
 	nodeMap := make(map[int]*node, len(nums))
 
 	for _, num := range nums {
-
 		if n, found := nodeMap[num]; !found {
 			n = newNode(num, nil)
 			head.getNextWithCount(0).add(n)

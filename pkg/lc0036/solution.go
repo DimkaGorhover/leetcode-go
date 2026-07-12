@@ -1,7 +1,6 @@
 package lc0036
 
 func isValidSudoku(board [][]byte) bool {
-
 	sSets := squaresSets{}
 
 	for row := 0; row < 9; row++ {

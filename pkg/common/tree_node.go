@@ -64,7 +64,6 @@ func (t treeNodeBuilder) AddNil() TreeNodeBuilder {
 }
 
 func (t treeNodeBuilder) Build() *TreeNode {
-
 	if len(t.entries) == 0 {
 		panic("Build: bad value")
 	}

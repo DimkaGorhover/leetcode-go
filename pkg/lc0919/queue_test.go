@@ -9,7 +9,6 @@ func Test_newQueue(t *testing.T) {
 	t.Parallel()
 
 	t.Run(`test_001`, func(t *testing.T) {
-
 		assertEquals := func(expected, actual any) {
 			if !reflect.DeepEqual(expected, actual) {
 				t.Errorf(`expected = %v; actual = %v`, expected, actual)

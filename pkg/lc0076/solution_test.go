@@ -1,8 +1,9 @@
 package lc0076
 
 import (
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func Test_minWindow(t *testing.T) {

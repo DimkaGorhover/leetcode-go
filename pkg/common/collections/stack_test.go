@@ -24,7 +24,6 @@ func Test_uint8Stack_IsEmpty(t *testing.T) {
 	t.Parallel()
 
 	t.Run(``, func(t *testing.T) {
-
 		s := NewStack[uint8](10)
 
 		assertEmptyStack(t, s)

@@ -2,8 +2,9 @@ package lc0046
 
 import (
 	"fmt"
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func Test_permute(t *testing.T) {
@@ -147,5 +148,4 @@ func Test_permutations_String(t *testing.T) {
 		}
 		assert.Equal(t, `[[1,2,3],[1,3,2],[1,2,3]]`, fmt.Sprint(p))
 	})
-
 }

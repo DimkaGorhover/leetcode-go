@@ -1,0 +1,66 @@
+version: "2"
+
+run:
+  timeout: 5m
+  tests: true
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 50
+
+linters:
+  default: none
+  enable:
+    - bodyclose
+    - errcheck
+    - errorlint
+    - gocognit
+    - gocritic
+    - gosec
+    - govet
+    - ineffassign
+    - misspell
+    - nilerr
+    - noctx
+    - nolintlint
+    - modernize
+    - revive
+    - sqlclosecheck
+    - staticcheck
+    - testifylint
+    - unused
+    - usetesting
+    - whitespace
+  exclusions:
+    rules:
+      - path: pkg/s3/actions/consts\.go
+        linters:
+          - revive
+        text: "var-naming:"
+  settings:
+    errcheck:
+      check-type-assertions: true
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    revive:
+      rules:
+        - name: exported
+        - name: var-naming
+          arguments:
+            - []
+            - []
+            - - skipPackageNameChecks: true
+        - name: error-return
+        - name: error-strings
+        - name: if-return
+        - name: range
+        - name: receiver-naming
+        - name: time-naming
+        - name: unexported-return
+        - name: indent-error-flow
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports

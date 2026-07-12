@@ -1,9 +1,10 @@
 package main
 
 import (
-	. "github.com/DimkaGorhover/leetcode-go/pkg/common"
 	"reflect"
 	"testing"
+
+	. "github.com/DimkaGorhover/leetcode-go/pkg/common"
 )
 
 func Test_mergeKLists(t *testing.T) {

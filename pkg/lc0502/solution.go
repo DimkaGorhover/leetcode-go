@@ -34,7 +34,6 @@ func fastSolution(k, w int, profits []int) int {
 }
 
 func twoHeapsSolution(k, w int, profits []int, capital []int) int {
-
 	pHeap := newProjectsHeap(projectsHeapProps{
 		capacity:   len(profits),
 		comparator: lessCapitalComparator,

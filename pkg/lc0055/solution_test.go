@@ -2,12 +2,13 @@ package lc0055
 
 import (
 	"bufio"
-	"github.com/stretchr/testify/assert"
 	"io"
 	"os"
 	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func Test_canJump(t *testing.T) {
