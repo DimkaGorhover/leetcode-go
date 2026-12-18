@@ -59,6 +59,9 @@ linters:
         - name: time-naming
         - name: unexported-return
         - name: indent-error-flow
+    staticcheck:
+      dot-import-whitelist:
+        - github.com/DimkaGorhover/leetcode-go/pkg/common
 
 formatters:
   enable:
