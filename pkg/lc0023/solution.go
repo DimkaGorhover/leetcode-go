@@ -16,7 +16,7 @@ func (pq *priorityQueue) Len() int {
 }
 
 func (pq *priorityQueue) Less(i, j int) bool {
-	return (pq.nodes)[i].Val < (pq.nodes)[j].Val
+	return pq.nodes[i].Val < pq.nodes[j].Val
 }
 
 func (pq *priorityQueue) Push(x interface{}) {
