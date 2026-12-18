@@ -1,0 +1,13 @@
+#:schema https://mise.en.dev/schema/mise.json
+
+[settings]
+minimum_release_age = "7d"
+
+[tools]
+go = "1.27"
+golangci-lint = "latest"
+prek = "latest"
+
+[tasks.pre-commit]
+description = "run pre-commit and pre-push hooks on all files"
+run = "prek run --all-files --cd {{config_root}}"
