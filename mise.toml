@@ -4,10 +4,22 @@
 minimum_release_age = "7d"
 
 [tools]
+gitleaks = "latest"
 go = "1.27"
 golangci-lint = "latest"
 prek = "latest"
+ryl = "latest"
+tombi = "latest"
+
+[tool_alias]
+ryl = "github:owenlamont/ryl"
 
 [tasks.pre-commit]
 description = "run pre-commit and pre-push hooks on all files"
 run = "prek run --all-files --cd {{config_root}}"
+
+[tasks."check:gitleaks"]
+description = "detect hardcoded secrets in staged changes"
+dir = "{{config_root}}"
+quiet = true
+run = "gitleaks git --pre-commit --redact --no-banner --staged --verbose --max-target-megabytes=10"

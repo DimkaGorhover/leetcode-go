@@ -5,79 +5,139 @@ repos:
   - repo: builtin
     hooks:
       - id: trailing-whitespace
+        groups:
+          - modify
       - id: check-added-large-files
+        groups:
+          - validate
       - id: check-case-conflict
+        groups:
+          - validate
       - id: mixed-line-ending
+        groups:
+          - modify
         args:
           - --fix=lf # Enforce Linux/macOS style (LF)
       - id: end-of-file-fixer
+        groups:
+          - modify
       - id: check-json
+        groups:
+          - validate
       - id: check-symlinks
+        groups:
+          - validate
       - id: detect-private-key
+        groups:
+          - validate
       - id: check-merge-conflict
+        groups:
+          - validate
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: forbid-submodules
+        groups:
+          - validate
       - id: pretty-format-json
+        groups:
+          - modify
         args:
           - --autofix
           - --no-ensure-ascii
           - --no-sort-keys
       - id: check-yaml
+        groups:
+          - validate
         args:
           - --unsafe
       - id: detect-aws-credentials
+        groups:
+          - validate
         args:
           - --allow-missing-credentials
       - id: check-executables-have-shebangs
+        groups:
+          - validate
 
   - repo: local
     hooks:
       - id: mdformat
+        groups:
+          - modify
         name: Format Markdown
-        language: system
-        entry: >-
-          uvx
-          --with "mdformat-gfm"
-          --with "mdformat-frontmatter"
-          --with "mdformat-shfmt"
-          --with "mdformat-config==0.1.3"
-          --with "mdformat-ruff"
-          --with "mdformat-toc"
-          mdformat
+        language: python
+        entry: mdformat
+        additional_dependencies:
+          - mdformat
+          - mdformat-gfm
+          - mdformat-frontmatter
+          - mdformat-shfmt
+          - mdformat-config
+          - mdformat-ruff
+          - mdformat-toc
         types:
           - markdown
 
       - id: toml-format
         name: Format Toml files
+        groups:
+          - modify
         language: system
-        entry: uvx tombi format
+        entry: tombi format
         types:
           - toml
 
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
-    hooks:
+      # https://github.com/gitleaks/gitleaks/blob/master/.pre-commit-hooks.yaml
       - id: gitleaks
-        name: gitleaks
-        args:
-          - --verbose
-          - --redact
-          - --no-banner
-          - --max-target-megabytes=10
+        groups:
+          - validate
+        priority: 100
+        pass_filenames: false
+        name: Detect hardcoded secrets
+        description: Detect hardcoded secrets using Gitleaks
+        entry: mise run check:gitleaks
+        language: system
 
-  - repo: https://github.com/adrienverge/yamllint
-    rev: v1.38.0
-    hooks:
-      - id: yamllint
+      - id: ryl
+        name: Lint YAML
+        groups:
+          - validate
+        language: system
+        entry: ryl
         args:
           - --no-warnings
+        types:
+          - yaml
 
-  - repo: https://github.com/golangci/golangci-lint
-    rev: v2.16.0
-    hooks:
       - id: golangci-lint-config-verify
+        name: golangci-lint-config-verify
+        groups:
+          - validate
+        language: system
+        entry: golangci-lint config verify
+        files: ^\.golangci\.yml$
+        pass_filenames: false
+
       - id: golangci-lint-fmt
+        name: golangci-lint-fmt
+        groups:
+          - modify
+        language: system
+        entry: golangci-lint fmt
+        types:
+          - go
+        require_serial: true
+
+      # needs whole packages, so it filters by changed lines, not files
       - id: golangci-lint
+        name: golangci-lint
+        groups:
+          - modify
+        language: system
+        entry: golangci-lint run --new-from-rev HEAD --fix
+        types:
+          - go
+        require_serial: true
+        pass_filenames: false
