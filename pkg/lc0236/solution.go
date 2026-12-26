@@ -7,28 +7,16 @@ import (
 // lowestCommonAncestor - 236. Lowest Common Ancestor of a Binary Tree
 // https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
 func lowestCommonAncestor(root, p, q *TreeNode) *TreeNode {
-	f := &lcaFinder{
-		p: p,
-		q: q,
+	if root == nil || root == p || root == q {
+		return root
 	}
-	f.traverse(root)
-	return f.found
-}
-
-type lcaFinder struct {
-	found, p, q *TreeNode
-}
-
-func (f *lcaFinder) traverse(node *TreeNode) bool {
-	if f.found != nil || node == nil {
-		return false
+	left := lowestCommonAncestor(root.Left, p, q)
+	right := lowestCommonAncestor(root.Right, p, q)
+	if left != nil && right != nil {
+		return root
 	}
-	current := node.Val == f.p.Val || node.Val == f.q.Val
-	left := f.traverse(node.Left)
-	right := f.traverse(node.Right)
-	if (left && current) || (right && current) || (left && right) {
-		f.found = node
-		return false
+	if left != nil {
+		return left
 	}
-	return current || left || right
+	return right
 }
