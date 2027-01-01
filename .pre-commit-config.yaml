@@ -19,6 +19,7 @@ repos:
         args:
           - --fix=lf # Enforce Linux/macOS style (LF)
       - id: end-of-file-fixer
+        exclude: pkg/.+.txt
         groups:
           - modify
       - id: check-json
